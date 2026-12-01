@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+
+:root {
+  --sola-bg: #f5efe4;
+  --sola-bg-glow: #fcf9f2;
+  --sola-surface: #faf6ee;
+  --sola-tray: #e9dfd0;
+  --sola-border: #d5c7b0;
+  --sola-border-strong: #bca98b;
+  --sola-ink: #1e1a16;
+  --sola-muted: #6c5f50;
+  --sola-accent: #c87414;
+  --sola-accent-hover: #ad610d;
+  --sola-cta: #c46e10;
+  --sola-accent-soft: rgba(200, 116, 20, 0.13);
+  --sola-cell: #fdfaf4;
+  --sola-cell-line: #dfd4c1;
+  --sola-pillar: #d6cbb8;
+  --sola-pillar-edge: #b4a58d;
+  --sola-brass: #b88332;
+  --sola-brass-light: #e7c67e;
+  --sola-brass-dark: #744d15;
+}
+
+.dark {
+  --sola-bg: #13110e;
+  --sola-bg-glow: #1f1b16;
+  --sola-surface: #1d1915;
+  --sola-tray: #171410;
+  --sola-border: #383026;
+  --sola-border-strong: #544636;
+  --sola-ink: #f5efe6;
+  --sola-muted: #a69987;
+  --sola-accent: #f0a435;
+  --sola-accent-hover: #f7b856;
+  --sola-cta: #c97312;
+  --sola-accent-soft: rgba(240, 164, 53, 0.16);
+  --sola-cell: #231e18;
+  --sola-cell-line: #342c23;
+  --sola-pillar: #332c24;
+  --sola-pillar-edge: #4e4336;
+  --sola-brass: #d49b42;
+  --sola-brass-light: #f6d992;
+  --sola-brass-dark: #7b551b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at 50% 18%, var(--sola-bg-glow), var(--sola-bg) 72%);
+  color: var(--sola-ink);
+  font-family: 'SF Pro Display', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes beamFlow {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sola-beam-flow {
+  animation: beamFlow 1.25s linear infinite;
+}
+
+@keyframes crystalBloom {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.9;
+  }
+  65% {
+    transform: scale(1.22);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.sola-crystal-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crystalBloom 1.6s ease-out infinite;
+}
+
+@keyframes hintPulse {
+  0%,
+  100% {
+    opacity: 0.95;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.06);
+  }
+}
+
+.sola-hint-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hintPulse 1.15s ease-in-out infinite;
+}
+
+@keyframes stageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.sola-enter {
+  animation: stageFadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sola-rotator {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}

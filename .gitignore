@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.devvit/
+.wallets/
+*.log
+.DS_Store
+demo-artifacts/
+HANDOFF.md
+.env*
+*.key
+*secret*
